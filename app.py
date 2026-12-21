@@ -148,6 +148,3 @@ if __name__ == "__main__":
         port=5000,
         debug=True
     )
-@app.route("/")
-def home():
-    return render_template("home.html")
