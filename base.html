@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}EV Battery Health Prediction{% endblock %}</title>
+
+    <meta name="description"
+          content="Deep learning based lithium-ion battery State of Health estimation project.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="/" class="brand">
+
+            <div class="brand-icon">
+                ⚡
+            </div>
+
+            <div class="brand-name">
+                EV Battery<span class="brand-highlight">Health</span>
+            </div>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/"
+               class="{% if request.path == '/' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="/predict-page"
+               class="{% if request.path == '/predict-page' %}active{% endif %}">
+                Predict SOH
+            </a>
+
+            <a href="/how-it-works"
+               class="{% if request.path == '/how-it-works' %}active{% endif %}">
+                How It Works
+            </a>
+
+            <a href="/about"
+               class="{% if request.path == '/about' %}active{% endif %}">
+                About Project
+            </a>
+
+            <a href="/predict-page" class="nav-button">
+                Get Started ↗
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN PAGE CONTENT -->
+    <main class="page-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <h3>
+                    ⚡ EV BatteryHealth
+                </h3>
+
+                <p>
+                    An academic deep learning project exploring
+                    lithium-ion battery State of Health estimation
+                    using an Artificial Neural Network.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <a href="/">Home</a>
+
+                <a href="/predict-page">Predict SOH</a>
+
+                <a href="/how-it-works">How It Works</a>
+
+                <a href="/about">About Project</a>
+
+            </div>
+
+
+            <div class="footer-info">
+
+                <h4>Project Information</h4>
+
+                <p>
+                    Technology: Deep Learning
+                </p>
+
+                <p>
+                    Model: Artificial Neural Network
+                </p>
+
+                <p>
+                    Dataset: CALCE CS2-33
+                </p>
+
+                <p>
+                    Target: Battery State of Health
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 EV Battery Health Prediction.
+                Academic Project | M.Sc. Data Science
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
