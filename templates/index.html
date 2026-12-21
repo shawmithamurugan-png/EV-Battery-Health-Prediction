@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Battery Health Analysis | EV Battery</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">ϟ</div>
+        <span>EV <span class="brand-highlight">Battery</span></span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict-page" class="active">Battery Health</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="/about">About</a>
+    </div>
+
+</nav>
+
+<main class="page-container">
+
+    <!-- PAGE HEADING -->
+    <section class="page-hero">
+
+        <div class="eyebrow">INTELLIGENT BATTERY ANALYSIS</div>
+
+        <h1>
+            Battery Health
+            <span class="green-text">Analyzer</span>
+        </h1>
+
+        <p>
+            Enter your lithium-ion battery measurements to
+            estimate its State of Health using intelligent
+            battery analysis.
+        </p>
+
+    </section>
+
+    <!-- PREDICTION AREA -->
+    <section class="prediction-layout">
+
+        <!-- INPUT FORM -->
+        <div class="prediction-card">
+
+            <h2>Battery Measurements</h2>
+
+            <p class="card-description">
+                Enter all five battery parameters below.
+                Use positive numerical values.
+            </p>
+
+            <form action="/predict" method="POST">
+
+                <div class="input-grid">
+
+                    <!-- CAPACITY -->
+                    <div class="input-group">
+
+                        <label for="capacity">
+                            Charge Capacity (Ah)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="capacity"
+                            name="capacity"
+                            step="any"
+                            min="0.000001"
+                            placeholder="Example: 1.105"
+                            required
+                        >
+
+                        <span class="input-note">
+                            Unit: Ampere-hour (Ah)
+                        </span>
+
+                    </div>
+
+                    <!-- DURATION -->
+                    <div class="input-group">
+
+                        <label for="duration">
+                            Charge Duration (seconds)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="duration"
+                            name="duration"
+                            step="any"
+                            min="0.000001"
+                            placeholder="Example: 16175"
+                            required
+                        >
+
+                        <span class="input-note">
+                            Unit: Seconds
+                        </span>
+
+                    </div>
+
+                    <!-- VOLTAGE -->
+                    <div class="input-group">
+
+                        <label for="voltage">
+                            Average Voltage (V)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="voltage"
+                            name="voltage"
+                            step="any"
+                            min="0.000001"
+                            placeholder="Example: 3.96"
+                            required
+                        >
+
+                        <span class="input-note">
+                            Unit: Volts (V)
+                        </span>
+
+                    </div>
+
+                    <!-- CURRENT -->
+                    <div class="input-group">
+
+                        <label for="current">
+                            Average Current (A)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="current"
+                            name="current"
+                            step="any"
+                            min="0.000001"
+                            placeholder="Example: 0.54"
+                            required
+                        >
+
+                        <span class="input-note">
+                            Unit: Ampere (A)
+                        </span>
+
+                    </div>
+
+                    <!-- RESISTANCE -->
+                    <div class="input-group">
+
+                        <label for="resistance">
+                            Average Internal Resistance (Ω)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="resistance"
+                            name="resistance"
+                            step="any"
+                            min="0.000001"
+                            placeholder="Example: 0.094"
+                            required
+                        >
+
+                        <span class="input-note">
+                            Unit: Ohm (Ω)
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="predict-button">
+                    ⚡ Analyse Battery Health
+                </button>
+
+            </form>
+
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div class="prediction-card result-panel">
+
+            <div class="eyebrow">BATTERY ANALYSIS</div>
+
+            {% if prediction is not none %}
+
+                <div class="result-card">
+
+                    <h3>Predicted Battery SOH</h3>
+
+                    <div class="result-value">
+                        {{ prediction }}%
+                    </div>
+
+                    <p>
+                        Estimated State of Health
+                    </p>
+
+                    <div class="result-status">
+                        Prediction completed
+                    </div>
+
+                </div>
+
+                <p class="result-explanation">
+                    The value above is the ANN model's estimated
+                    battery State of Health based on the
+                    measurements you entered.
+                </p>
+
+            {% else %}
+
+                <div class="result-placeholder">
+
+                    <div class="result-battery-icon">ϟ</div>
+
+                    <h2>Your Battery Report</h2>
+
+                    <p>
+                        Your predicted battery health percentage
+                        will appear here after the analysis.
+                    </p>
+
+                    <div class="waiting-label">
+                        WAITING FOR MEASUREMENTS
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">UNDERSTANDING YOUR RESULT</div>
+
+            <h2>
+                What is Battery
+                <span class="green-text">SOH?</span>
+            </h2>
+
+            <p>
+                State of Health describes a battery's condition
+                compared with its original capacity.
+            </p>
+
+        </div>
+
+        <div class="content-card">
+
+            <h3>State of Health (SOH)</h3>
+
+            <p>
+                SOH is commonly expressed as a percentage.
+                A capacity-based SOH estimate compares the
+                battery's available capacity with its original
+                capacity.
+            </p>
+
+            <p style="margin-top:15px;">
+                The displayed result is a model estimate based
+                on the five measurements supplied. It is not
+                a direct physical battery test.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <p>EV Battery Intelligence | Battery Health Analysis</p>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/how-it-works">How It Works</a>
+            <a href="/about">About</a>
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
